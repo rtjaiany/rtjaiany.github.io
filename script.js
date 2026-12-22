@@ -79,7 +79,7 @@ const projects = [
       pt:"O cadastro federal de empresas é publicado como fotografias que sobrescrevem o histórico. Este pipeline registra cada mudança mensal como evento e a reaplica para reconstruir um painel mensal de todos os estabelecimentos brasileiros. Base de ETL por Afonso (@aphonsoar); reconstrução e análise por mim."},
    tags:"PostgreSQL · Python · Parquet",
    href:"https://github.com/rtjaiany", link:{en:"GitHub", pt:"GitHub"}},
-  {k:{en:"Open-source platform · team leader", pt:"Plataforma open source · líder de equipe"},
+  {k:{en:"Open-source platform · data team leader", pt:"Plataforma open source · líder da equipe de dados"},
    t:{en:"Atlas of Opportunities", pt:"Atlas de Oportunidades"},
    d:{en:"A free decision-support platform that uses spatial data science and AI to show where business opportunities are in Brazil, from states down to census tracts, with 800+ variables for 5,500+ municipalities. Coordinated by UFRGS in an international network with MIT.",
       pt:"Plataforma gratuita de apoio à decisão que usa ciência de dados espaciais e IA para mostrar onde estão as oportunidades de negócio no Brasil, do estado ao setor censitário, com mais de 800 variáveis para mais de 5.500 municípios. Coordenada pela UFRGS numa rede internacional com o MIT."},
