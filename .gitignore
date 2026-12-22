@@ -1,1 +1,9 @@
 .DS_Store
+# keep private or working files out of the public repo
+*.docx
+*.doc
+*.pages
+*privado*
+*private*
+*.zip
+.env*

@@ -162,7 +162,8 @@ btn.addEventListener("click", () => setLang(root.dataset.lang === "pt" ? "en" : 
    (CSS: left 28%, top 13%, width 44%), so everything here is placed
    above, below, left or right of x 0.28–0.72 W, y 0.13–0.82 H. */
 const svg = $("quant"), NS = "http://www.w3.org/2000/svg";
-const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
+// "style" goes through CSSOM (allowed by the page's Content-Security-Policy); other keys are attributes
+const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) k === "style" ? e.style.cssText = a[k] : e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
 let firstPaint = true;
 const draw = () => {
   const W = svg.clientWidth || 600, H = svg.clientHeight || W * .8;
