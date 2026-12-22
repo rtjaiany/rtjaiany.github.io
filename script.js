@@ -79,11 +79,12 @@ const projects = [
       pt:"O cadastro federal de empresas é publicado como fotografias que sobrescrevem o histórico. Este pipeline registra cada mudança mensal como evento e a reaplica para reconstruir um painel mensal de todos os estabelecimentos brasileiros. Base de ETL por Afonso (@aphonsoar); reconstrução e análise por mim."},
    tags:"PostgreSQL · Python · Parquet",
    href:"https://github.com/rtjaiany", link:{en:"GitHub", pt:"GitHub"}},
-  {k:{en:"Spatial clustering · #30DayMapChallenge", pt:"Clusterização espacial · #30DayMapChallenge"},
-   t:"Islands in the Sertão: A Nautical Atlas of Paraíba",
-   d:{en:"More than 2,300 cultural, leisure and historic places from OpenStreetMap, grouped with haversine DBSCAN (ε = 8.5 km) into 40 regional clusters and drawn as islands on a nautical chart.",
-      pt:"Mais de 2.300 pontos culturais, de lazer e históricos do OpenStreetMap, agrupados com DBSCAN haversine (ε = 8,5 km) em 40 clusters regionais e desenhados como ilhas numa carta náutica."},
-   tags:"DBSCAN · OpenStreetMap · Cartography"}
+  {k:{en:"Open-source platform · team leader", pt:"Plataforma open source · líder de equipe"},
+   t:{en:"Atlas of Opportunities", pt:"Atlas de Oportunidades"},
+   d:{en:"A free decision-support platform that uses spatial data science and AI to show where business opportunities are in Brazil, from states down to census tracts, with 800+ variables for 5,500+ municipalities. Coordinated by UFRGS in an international network with MIT.",
+      pt:"Plataforma gratuita de apoio à decisão que usa ciência de dados espaciais e IA para mostrar onde estão as oportunidades de negócio no Brasil, do estado ao setor censitário, com mais de 800 variáveis para mais de 5.500 municípios. Coordenada pela UFRGS numa rede internacional com o MIT."},
+   tags:"Spatial data science · AI · Market potential",
+   href:"https://atlasdeoportunidades.org/", link:{en:"Visit the platform", pt:"Acessar a plataforma"}}
 ];
 
 const teach = [
