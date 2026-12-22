@@ -34,12 +34,13 @@ const methods = [
 ];
 
 const wps = [
-  {t:"Uncertainty in Market Entry: A Theoretical Integration", s:{en:"Award winner", pt:"Premiado"}, n:{en:"With Vinicius A. Brei. Winner of the 2025 AMS Review DoCCA; presented at the AMS Annual Conference 2025.", pt:"Com Vinicius A. Brei. Vencedor do DoCCA 2025 da AMS Review; apresentado no AMS Annual Conference 2025."}},
-  {t:"Bayesian estimation of market entry success", s:{en:"In progress", pt:"Em andamento"}, n:{en:"Presented as “Where to Enter: Bayesian Spatial Modeling of Market Entry Success,” CGA Conference 2026, Harvard.", pt:"Apresentado como “Where to Enter: Bayesian Spatial Modeling of Market Entry Success”, CGA Conference 2026, Harvard."}},
+  {t:"Uncertainty in Market Entry: A Theoretical Integration", s:{en:"Award winner", pt:"Premiado"}, n:{en:"With V. A. Brei. Winner of the 2025 AMS Review DoCCA; presented at the AMS Annual Conference 2025.", pt:"Com V. A. Brei. Vencedor do DoCCA 2025 da AMS Review; apresentado no AMS Annual Conference 2025."}},
+  {t:"Mapping and Predicting Geographical Locations for Successful Market Entry: An Approach for Developing Areas", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With F. Feinberg, V. A. Brei and D. Jain.", pt:"Com F. Feinberg, V. A. Brei e D. Jain."}},
+  {t:"Who Will Survive? Predicting Post-Entry Persistence in Developing Countries", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With F. Feinberg, V. A. Brei and D. Jain.", pt:"Com F. Feinberg, V. A. Brei e D. Jain."}},
   {t:"Redefining Market Potential: Definitions, Dimensions, and Index", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With A. F. Flores, C. F. S. Netto and V. A. Brei. Presented at ISMS 2026, GMC 2025 and EMAC Spring 2025.", pt:"Com A. F. Flores, C. F. S. Netto e V. A. Brei. Apresentado no ISMS 2026, GMC 2025 e EMAC Spring 2025."}},
-  {t:"The Breaking Point: Natural Disasters, Public Policy, and Business Closures", s:{en:"In progress", pt:"Em andamento"}},
+  {t:"The Breaking Point: Natural Disasters, Public Policy, and Business Closures", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With C. F. S. Netto, V. A. Brei, F. Feinberg and A. F. Flores.", pt:"Com C. F. S. Netto, V. A. Brei, F. Feinberg e A. F. Flores."}},
   {t:"Product discontinuation through an RFM-based framework", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With R. Heldt, C. Silveira, J. Brito, J. Costa, V. A. Brei and F. B. Luce. Presented at GMC 2025 and EMAC Spring 2025.", pt:"Com R. Heldt, C. Silveira, J. Brito, J. Costa, V. A. Brei e F. B. Luce. Apresentado no GMC 2025 e EMAC Spring 2025."}},
-  {t:"How much do data policies impact marketing reproducibility?", s:{en:"In progress", pt:"Em andamento"}}
+  {t:"How much do data policies impact marketing reproducibility?", s:{en:"In progress", pt:"Em andamento"}, n:{en:"With V. A. Brei.", pt:"Com V. A. Brei."}}
 ];
 
 const pubs = [
