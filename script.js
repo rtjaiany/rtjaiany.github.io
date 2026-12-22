@@ -124,6 +124,19 @@ $("talklist").innerHTML = talks.map(row).join("");
 $("reviews").textContent = reviews;
 $("yr").textContent = new Date().getFullYear();
 
+/* ---------- gentle reveal on scroll (titles and main blocks only) ---------- */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const items = document.querySelectorAll("main section:not(.hero) h2, .aw, .awmore, .topics > div, .proj");
+  const revealObs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); }
+  }), {rootMargin:"0px 0px -8% 0px"});
+  items.forEach(el => {
+    const sib = [...el.parentElement.children].filter(c => c.matches(".aw, .proj, .topics > div"));
+    el.style.setProperty("--d", (Math.max(0, sib.indexOf(el)) * .08) + "s");  // small stagger within a row
+    el.classList.add("reveal"); revealObs.observe(el);
+  });
+}
+
 /* ---------- header name: shown only once the big name has scrolled away ---------- */
 const top = document.querySelector(".top");
 if ("IntersectionObserver" in window) {
@@ -150,8 +163,10 @@ btn.addEventListener("click", () => setLang(root.dataset.lang === "pt" ? "en" : 
    above, below, left or right of x 0.28–0.72 W, y 0.13–0.82 H. */
 const svg = $("quant"), NS = "http://www.w3.org/2000/svg";
 const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
+let firstPaint = true;
 const draw = () => {
   const W = svg.clientWidth || 600, H = svg.clientHeight || W * .8;
+  if (firstPaint) { firstPaint = false; svg.classList.add("anim"); setTimeout(() => svg.classList.remove("anim"), 3200); }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   [...svg.children].forEach(c => c.tagName !== "title" && c.remove());
   let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -159,30 +174,32 @@ const draw = () => {
   const fs = Math.max(13, W * .032);
   const g = el("g", {stroke:"var(--acc)", fill:"none", "stroke-linecap":"round"});
   svg.append(g);
-  const eq = (x, y, s, anchor, size = fs, op = .75) => svg.append(el("text", {x, y, class:"eq", "text-anchor":anchor, "font-size":size.toFixed(1), "fill-opacity":op}, s));
+  // class f = fades in, class w = draws itself in; --d is the delay (first paint only)
+  const eq = (x, y, s, anchor, size = fs, op = .75, d = 0) => svg.append(el("text", {x, y, class:"eq f", style:`--d:${d}s`, "text-anchor":anchor, "font-size":size.toFixed(1), "fill-opacity":op}, s));
 
   // top: Bayes' rule, centred over the portrait
-  eq(W / 2, H * .075, "p(θ | y) ∝ p(y | θ) p(θ)", "middle");
+  eq(W / 2, H * .075, "p(θ | y) ∝ p(y | θ) p(θ)", "middle", fs, .75, .5);
   // bottom: hazard model (left) and k-means objective (right)
-  eq(0, H * .965, "h(t | x) = h₀(t) exp(xᵀβ)", "start", fs * .85, .6);
-  eq(W, H * .965, "min Σ ‖xᵢ − μₖ‖²", "end", fs * .85, .6);
+  eq(0, H * .965, "h(t | x) = h₀(t) exp(xᵀβ)", "start", fs * .85, .6, 1.6);
+  eq(W, H * .965, "min Σ ‖xᵢ − μₖ‖²", "end", fs * .85, .6, 1.75);
 
   // clusters: two on the left, one on the right
   const cl = [[.13, .32, .055, .07], [.15, .64, .05, .065], [.87, .27, .05, .065]];
-  cl.forEach(([cx, cy, sx, sy]) => {
-    const X = cx * W, Y = cy * H;
-    for (let k = 0; k < 22; k++) g.append(el("circle", {cx:(X + gauss() * sx * W * .5).toFixed(1), cy:(Y + gauss() * sy * H * .5).toFixed(1), r:2.4, "stroke-opacity":.6, "stroke-width":1.2}));
-    g.append(el("ellipse", {cx:X, cy:Y, rx:sx * W * 1.35, ry:sy * H * 1.35, "stroke-opacity":.45, "stroke-dasharray":"4 5", "stroke-width":1.2}));
-    g.append(el("path", {d:`M${X - 6} ${Y}h12M${X} ${Y - 6}v12`, "stroke-opacity":.9, "stroke-width":1.6}));
+  cl.forEach(([cx, cy, sx, sy], i) => {
+    const X = cx * W, Y = cy * H, cg = el("g", {class:"f", style:`--d:${.7 + i * .18}s`});
+    g.append(cg);
+    for (let k = 0; k < 22; k++) cg.append(el("circle", {cx:(X + gauss() * sx * W * .5).toFixed(1), cy:(Y + gauss() * sy * H * .5).toFixed(1), r:2.4, "stroke-opacity":.6, "stroke-width":1.2}));
+    cg.append(el("ellipse", {cx:X, cy:Y, rx:sx * W * 1.35, ry:sy * H * 1.35, "stroke-opacity":.45, "stroke-dasharray":"4 5", "stroke-width":1.2}));
+    cg.append(el("path", {d:`M${X - 6} ${Y}h12M${X} ${Y - 6}v12`, "stroke-opacity":.9, "stroke-width":1.6}));
   });
 
   // right: prior (dashed) → posterior (solid) on a shared axis
   const bx = W * .75, bw = W * .25, by = H * .78, bh = H * .2;
   const curve = (m, s) => { let d = ""; for (let i = 0; i <= 80; i++) { const t = i / 80;
     d += (i ? "L" : "M") + (bx + t * bw).toFixed(1) + " " + (by - Math.exp(-((t - m) ** 2) / (2 * s * s)) * bh * (.1 / s)).toFixed(1); } return d; };
-  g.append(el("path", {d:`M${bx} ${by}h${bw}`, "stroke-opacity":.4, "stroke-width":1}));
-  g.append(el("path", {d:curve(.42, .24), "stroke-opacity":.45, "stroke-width":1.4, "stroke-dasharray":"5 5"}));
-  g.append(el("path", {d:curve(.6, .1), "stroke-opacity":.85, "stroke-width":1.8}));
+  g.append(el("path", {d:`M${bx} ${by}h${bw}`, class:"w", pathLength:1, style:"--d:.9s", "stroke-opacity":.4, "stroke-width":1}));
+  g.append(el("path", {d:curve(.42, .24), class:"f", style:"--d:1.15s", "stroke-opacity":.45, "stroke-width":1.4, "stroke-dasharray":"5 5"}));
+  g.append(el("path", {d:curve(.6, .1), class:"w", pathLength:1, style:"--d:1.3s", "stroke-opacity":.85, "stroke-width":1.8}));
 };
 const ro = new ResizeObserver(draw); ro.observe(svg);
 }
