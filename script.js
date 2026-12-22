@@ -144,9 +144,10 @@ try { saved = localStorage.getItem("lang"); } catch (e) {}
 setLang(saved || ((navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en"));
 btn.addEventListener("click", () => setLang(root.dataset.lang === "pt" ? "en" : "pt"));
 
-/* ---------- hero figure: line drawing behind the portrait ----------
-   outlines only, in the accent blue: Bayes' rule, a hazard model,
-   clustered points with their k-means objective, prior → posterior */
+/* ---------- hero figure: line drawing around the centred portrait ----------
+   outlines only, in the accent blue. The portrait sits in the middle
+   (CSS: left 28%, top 13%, width 44%), so everything here is placed
+   above, below, left or right of x 0.28–0.72 W, y 0.13–0.82 H. */
 const svg = $("quant"), NS = "http://www.w3.org/2000/svg";
 const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
 const draw = () => {
@@ -155,32 +156,33 @@ const draw = () => {
   [...svg.children].forEach(c => c.tagName !== "title" && c.remove());
   let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
-  const fs = Math.max(14, W * .034);
+  const fs = Math.max(13, W * .032);
   const g = el("g", {stroke:"var(--acc)", fill:"none", "stroke-linecap":"round"});
   svg.append(g);
-  const eq = (x, y, s, size = fs, op = .75) => svg.append(el("text", {x, y, class:"eq", "font-size":size.toFixed(1), "fill-opacity":op}, s));
+  const eq = (x, y, s, anchor, size = fs, op = .75) => svg.append(el("text", {x, y, class:"eq", "text-anchor":anchor, "font-size":size.toFixed(1), "fill-opacity":op}, s));
 
-  // equations
-  eq(W * .52, H * .09, "p(θ | y) ∝ p(y | θ) p(θ)");
-  eq(0, H * .95, "h(t | x) = h₀(t) exp(xᵀβ)", fs * .9, .6);
+  // top: Bayes' rule, centred over the portrait
+  eq(W / 2, H * .075, "p(θ | y) ∝ p(y | θ) p(θ)", "middle");
+  // bottom: hazard model (left) and k-means objective (right)
+  eq(0, H * .965, "h(t | x) = h₀(t) exp(xᵀβ)", "start", fs * .85, .6);
+  eq(W, H * .965, "min Σ ‖xᵢ − μₖ‖²", "end", fs * .85, .6);
 
-  // clusters: points as small rings, a dashed ellipse and a centroid cross for each
-  const cl = [[.66, .33, .055, .07], [.88, .24, .045, .06], [.83, .52, .05, .065]];
+  // clusters: two on the left, one on the right
+  const cl = [[.13, .32, .055, .07], [.15, .64, .05, .065], [.87, .27, .05, .065]];
   cl.forEach(([cx, cy, sx, sy]) => {
     const X = cx * W, Y = cy * H;
-    for (let k = 0; k < 26; k++) g.append(el("circle", {cx:(X + gauss() * sx * W * .55).toFixed(1), cy:(Y + gauss() * sy * H * .55).toFixed(1), r:2.6, "stroke-opacity":.6, "stroke-width":1.2}));
-    g.append(el("ellipse", {cx:X, cy:Y, rx:sx * W * 1.45, ry:sy * H * 1.45, "stroke-opacity":.45, "stroke-dasharray":"4 5", "stroke-width":1.2}));
+    for (let k = 0; k < 22; k++) g.append(el("circle", {cx:(X + gauss() * sx * W * .5).toFixed(1), cy:(Y + gauss() * sy * H * .5).toFixed(1), r:2.4, "stroke-opacity":.6, "stroke-width":1.2}));
+    g.append(el("ellipse", {cx:X, cy:Y, rx:sx * W * 1.35, ry:sy * H * 1.35, "stroke-opacity":.45, "stroke-dasharray":"4 5", "stroke-width":1.2}));
     g.append(el("path", {d:`M${X - 6} ${Y}h12M${X} ${Y - 6}v12`, "stroke-opacity":.9, "stroke-width":1.6}));
   });
-  eq(W * .55, H * .66, "min Σ ‖xᵢ − μₖ‖²", fs * .78, .55);
 
-  // prior (dashed) → posterior (solid) on a shared axis
-  const bx = W * .5, bw = W * .48, by = H * .9, bh = H * .2;
-  const curve = (m, s) => { let d = ""; for (let i = 0; i <= 100; i++) { const t = i / 100;
-    d += (i ? "L" : "M") + (bx + t * bw).toFixed(1) + " " + (by - Math.exp(-((t - m) ** 2) / (2 * s * s)) * bh * (.08 / s)).toFixed(1); } return d; };
+  // right: prior (dashed) → posterior (solid) on a shared axis
+  const bx = W * .75, bw = W * .25, by = H * .78, bh = H * .2;
+  const curve = (m, s) => { let d = ""; for (let i = 0; i <= 80; i++) { const t = i / 80;
+    d += (i ? "L" : "M") + (bx + t * bw).toFixed(1) + " " + (by - Math.exp(-((t - m) ** 2) / (2 * s * s)) * bh * (.1 / s)).toFixed(1); } return d; };
   g.append(el("path", {d:`M${bx} ${by}h${bw}`, "stroke-opacity":.4, "stroke-width":1}));
-  g.append(el("path", {d:curve(.42, .2), "stroke-opacity":.45, "stroke-width":1.4, "stroke-dasharray":"5 5"}));
-  g.append(el("path", {d:curve(.6, .08), "stroke-opacity":.85, "stroke-width":1.8}));
+  g.append(el("path", {d:curve(.42, .24), "stroke-opacity":.45, "stroke-width":1.4, "stroke-dasharray":"5 5"}));
+  g.append(el("path", {d:curve(.6, .1), "stroke-opacity":.85, "stroke-width":1.8}));
 };
 const ro = new ResizeObserver(draw); ro.observe(svg);
 }
