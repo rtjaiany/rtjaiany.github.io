@@ -136,7 +136,6 @@ h3{font-size:21px;margin:28px 0 12px}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
 .links a:hover{background:var(--ink);color:var(--bg)}
-.where{color:var(--mute);margin-top:22px;font-size:15px}
 
 footer.band{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);padding-block:24px;max-width:none}
 footer>*{margin:0}
